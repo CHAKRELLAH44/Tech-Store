@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire Article</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            padding: 3rem;
+            margin: 2rem auto;
+            max-width: 600px;
+            position: relative;
+            overflow: hidden;
+            flex: 1;
+        }
+
+        .form-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .form-title {
+            color: #2c3e50;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .form-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 3px;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-control {
+            border-radius: 12px;
+            border: 2px solid #e9ecef;
+            padding: 0.875rem 1.25rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: #f8f9fa;
+        }
+
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+            background-color: white;
+            transform: translateY(-2px);
+        }
+
+        .form-control:hover {
+            border-color: #ced4da;
+            background-color: white;
+        }
+
+        .input-group-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px 0 0 12px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 25px;
+            padding: 0.875rem 2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+            background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            border: none;
+            border-radius: 25px;
+            padding: 0.875rem 2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            background: #5a6268;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .floating-label {
+            position: relative;
+        }
+
+        .floating-label .form-control:focus + .floating-text,
+        .floating-label .form-control:not(:placeholder-shown) + .floating-text {
+            transform: translateY(-1.5rem) scale(0.8);
+            color: #667eea;
+        }
+
+        .floating-text {
+            position: absolute;
+            left: 1.25rem;
+            top: 0.875rem;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            color: #6c757d;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .icon-input {
+            position: relative;
+        }
+
+        .icon-input i {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #667eea;
+            z-index: 10;
+        }
+
+        @media (max-width: 768px) {
+            .form-container {
+                margin: 1rem;
+                padding: 2rem 1.5rem;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Header Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#">
+            <i class="fas fa-box-open me-2"></i>
+            GestionStock
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/articles}">
+                        <i class="fas fa-list me-2"></i>Articles
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" th:href="@{/articles/add}">
+                        <i class="fas fa-plus me-2"></i>Ajouter
+                    </a>
+                </li>
+            </ul>
+
+            <ul class="navbar-nav">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-user me-2"></i>
+                        <span sec:authentication="name">Utilisateur</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-user-cog me-2"></i>Profil</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <form th:action="@{/logout}" method="post" class="d-inline">
+                                <button type="submit" class="dropdown-item text-danger">
+                                    <i class="fas fa-sign-out-alt me-2"></i>Déconnexion
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="form-container fade-in">
+        <h2 class="form-title">
+            <i class="fas fa-box-open me-2"></i>
+            <span th:text="${article.id != null} ? 'Modifier Article' : 'Nouvel Article'"></span>
+        </h2>
+
+        <form th:action="@{/articles/save}" th:object="${article}" method="post" id="articleForm">
+            <input type="hidden" th:field="*{id}" />
+
+            <div class="form-group">
+                <label for="description" class="form-label">
+                    <i class="fas fa-tag text-primary"></i>
+                    Description
+                </label>
+                <div class="icon-input">
+                    <input type="text"
+                           th:field="*{description}"
+                           class="form-control"
+                           id="description"
+                           placeholder="Entrez la description de l'article"
+                           required />
+                    <i class="fas fa-edit"></i>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="prix" class="form-label">
+                    <i class="fas fa-euro-sign text-success"></i>
+                    Prix
+                </label>
+                <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fas fa-euro-sign"></i>
+                        </span>
+                    <input type="number"
+                           step="0.01"
+                           th:field="*{prix}"
+                           class="form-control"
+                           id="prix"
+                           placeholder="0.00"
+                           min="0"
+                           required />
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="quantiteStock" class="form-label">
+                    <i class="fas fa-boxes text-info"></i>
+                    Quantité en stock
+                </label>
+                <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fas fa-boxes"></i>
+                        </span>
+                    <input type="number"
+                           th:field="*{quantiteStock}"
+                           class="form-control"
+                           id="quantiteStock"
+                           placeholder="0"
+                           min="0"
+                           required />
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save me-2"></i>
+                    <span th:text="${article.id != null} ? 'Modifier' : 'Enregistrer'"></span>
+                </button>
+                <a th:href="@{/articles}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>
+                    Retour
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; margin-top: auto;">
+    <div class="container py-4">
+        <div class="row">
+            <div class="col-md-6">
+                <h5><i class="fas fa-box-open me-2"></i>GestionStock</h5>
+                <p class="mb-0">Système de gestion d'inventaire simple et efficace</p>
+            </div>
+            <div class="col-md-6 text-end">
+                <div class="footer-links">
+                    <a th:href="@{/articles}" class="text-light text-decoration-none me-3">
+                        <i class="fas fa-list me-1"></i>Articles
+                    </a>
+                    <a th:href="@{/articles/add}" class="text-light text-decoration-none">
+                        <i class="fas fa-plus me-1"></i>Ajouter
+                    </a>
+                </div>
+                <small class="d-block mt-2 opacity-75">© 2025 GestionStock. Tous droits réservés.</small>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Form validation and enhancement
+    document.getElementById('articleForm').addEventListener('submit', function(e) {
+        const form = this;
+        if (!form.checkValidity()) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        form.classList.add('was-validated');
+    });
+
+    // Add smooth animations on input focus
+    document.querySelectorAll('.form-control').forEach(input => {
+        input.addEventListener('focus', function() {
+            this.parentElement.style.transform = 'scale(1.02)';
+        });
+
+        input.addEventListener('blur', function() {
+            this.parentElement.style.transform = 'scale(1)';
+        });
+    });
+
+    // Format price input
+    const priceInput = document.getElementById('prix');
+    priceInput.addEventListener('input', function() {
+        if (this.value && !isNaN(this.value)) {
+            this.value = parseFloat(this.value).toFixed(2);
+        }
+    });
+</script>
+</body>
+</html>
